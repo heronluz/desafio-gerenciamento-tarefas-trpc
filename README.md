@@ -1,36 +1,178 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Desafio Técnico — Gerenciamento de Tarefas
 
-## Getting Started
+Aplicação simples de gerenciamento de tarefas desenvolvida com Next.js 15, tRPC e React Query, seguindo os requisitos do desafio proposto.
 
-First, run the development server:
+O sistema permite criar, listar, editar e remover tarefas utilizando armazenamento EM MEMÓRIA, com interface simples e foco em arquitetura clara e funcional.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# Tecnologias Utilizadas
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- NextJS 15 (App Router)
+- ReactJS
+- tRPC
+- React Query
+- TypeScript
+- TailwindCSS
+- Jest
+- React Testing Library
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Arquitetura do Projeto
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A aplicação foi estruturada separando responsabilidades entre frontend, backend e regras de domínio.
 
-## Learn More
+src/
+app/
+tasks/
+new/
+[id]/edit/
 
-To learn more about Next.js, take a look at the following resources:
+components/
+task-form.tsx
+task-list-infinite.tsx
+task-list.tsx
+success-message.tsx
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+server/
+api/
+routers/
+task.ts
+root.ts
+trpc.ts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+db/
+task-store.ts
 
-## Deploy on Vercel
+schemas/
+task.ts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+lib/
+trpc/
+client.ts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Frontend
+
+Responsável pela interface e interação do usuário.
+
+- 'task-form.tsx' -> formulário de criação/edição
+- 'task-list-infinite.tsx'-> listagem com infinite scroll
+- 'task-list.tsx' -> listagem comum, sem infinite scroll
+- 'success-message.tsx'-> feedback visual após operações
+
+# Backend (tRPC)
+
+Responsável pelas operações CRUD.
+
+Endpoints implementados:
+
+- 'task.create'
+- 'task.list'
+- 'task.listInfinite'
+- 'task.byId'
+- 'task.update'
+- 'task.delete'
+
+# Store em Memória
+
+As tarefas são armazenadas em memória através de um "singleton global".
+
+src/server/db/task-store.ts
+
+A store utiliza 'globalThis' para garantir consistência entre diferentes contextos do runtime durante o desenvolvimento.
+
+---
+
+# Modelo de Tarefa
+
+Cada tarefa(Task) possui a seguinte estrutura:
+
+{
+id: string
+titulo: string
+descricao?: string
+dataCriacao: number
+}
+
+# Funcionalidades
+
+## Criar tarefa
+
+- formulário com validação de título obrigatório
+
+- feedback visual após criação
+
+## Listar tarefas
+
+- carregamento inicial via SSR
+
+- suporte a infinite scroll
+
+## Editar tarefa
+
+- formulário reutilizado
+
+- carregamento da tarefa via backend
+
+## Excluir tarefa
+
+- confirmação antes da remoção
+
+- feedback visual temporário
+
+# Infinite Scroll
+
+A listagem utiliza "useInfiniteQuery" do React Query e "IntersectionObserver" para carregar novas páginas automaticamente conforme chegamos ao final da lista.
+Cada página retorna 5 tarefas por vez.
+
+# Feedback para Usuário
+
+Mensagens exibidas para:
+
+- criação de tarefa
+
+- edição de tarefa
+
+- exclusão de tarefa
+
+- erros de validação
+
+- Mensagens desaparecem automaticamente manter a interface limpa.
+
+# Testes
+
+Foram adicionados testes unitários para validar:
+
+- Store (regras de negócio)
+- Formulário
+
+# Como executar o projeto
+
+## Instalar dependências:
+
+- npm install
+
+## Executar em modo desenvolvimento:
+
+- npm run dev
+
+# Aplicação disponível em:
+
+http://localhost:3000
+
+# Rodar testes
+
+## Executar todos os testes:
+
+- npm test
+
+# Observações
+
+## Este projeto foi desenvolvido com foco em:
+
+- simplicidade
+
+- organização da arquitetura
+
+- clareza na separação de responsabilidades
+
+- experiência do usuário
+
+# Muito obrigado pela oportunidade !!
